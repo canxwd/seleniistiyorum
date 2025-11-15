@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAN & SELEN 💗</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #ff9acb, #ffb6d5, #ffc9e2);
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .bg-img {
+        position: fixed;
+        inset: 0;
+        background-image: url("images/biz.jpg"); /* SENİN FOTOĞRAFIN */
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.45) blur(3px);
+        z-index: -2;
+    }
+
+    .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(255, 150, 190, 0.45);
+        z-index: -1;
+    }
+
+    .names {
+        position: fixed;
+        top: 15px;
+        width: 100%;
+        text-align: center;
+        font-size: 29px;
+        font-weight: bold;
+        color: #ffebf5;
+        text-shadow: 0 0 10px #ff2a8a, 0 0 20px #ff006e;
+        animation: glow 2.2s infinite alternate;
+        z-index: 3;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #ff2a8a; }
+        to { text-shadow: 0 0 22px #ff006e; }
+    }
+
+    .container {
+        background: rgba(255, 230, 240, 0.75);
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        width: 90%;
+        max-width: 430px;
+        box-shadow: 0 0 35px rgba(255, 20, 110, 0.35);
+        backdrop-filter: blur(4px);
+        animation: fadeIn 1.2s;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.92); }
+        to   { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+        color: #7a004f;
+        font-size: 26px;
+    }
+
+    p {
+        font-size: 18px;
+        color: #6a0040;
+        margin-bottom: 25px;
+    }
+
+    button {
+        padding: 13px 22px;
+        margin: 8px;
+        border-radius: 15px;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.25s ease;
+    }
+
+    #yes {
+        background: #ff2a8a;
+        color: white;
+        box-shadow: 0 0 12px #ff0055;
+    }
+
+    #yes:hover {
+        transform: scale(1.07);
+        background: #ff006e;
+    }
+
+    #no {
+        background: #ffe6f0;
+        color: #7a004f;
+        border: 2px solid #ff2a8a;
+    }
+
+    #no:hover {
+        transform: scale(1.07);
+        background: #ffd1e7;
+    }
+
+    .heart {
+        position: fixed;
+        color: #ff006e;
+        font-size: 22px;
+        animation: fall 4s linear forwards;
+        z-index: 4;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(120vh);
+            opacity: 0;
+        }
+    }
+
+    #msg {
+        margin-top: 18px;
+        min-height: 40px;
+        font-weight: bold;
+        color: #7a0040;
+        font-size: 19px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="bg-img"></div>
+<div class="overlay"></div>
+
+<div class="names">💗 CAN & SELEN 💗</div>
+
+<div class="container">
+    <h1>Seni İstemeden Kırdım Aşkım… 💔</h1>
+    <p>Affet beni… Barışalım mı güzelim? 💗</p>
+
+    <button id="yes">Evet ❤</button>
+    <button id="no">Hayır 💔</button>
+
+    <div id="msg"></div>
+</div>
+
+<script>
+let counter = 0;
+
+document.getElementById("yes").onclick = function () {
+    document.getElementById("msg").innerHTML =
+        "Tamam o zaman… Yazışmaya devam edelim birtanem ❤💋";
+    rainHearts();
+};
+
+document.getElementById("no").onclick = function () {
+    counter++;
+
+    let texts = [
+        "Lütfen ama… 😢",
+        "Gerçekten üzgünüm nolur… 💔",
+        "İçim yanıyor affet beni… 😭",
+        "Hadi ama güzelim… beni bırakma 💗",
+        "Ne olur affet… sensiz olmuyor 😞",
+        "Tamam pes ediyorum ama seni çok seviyorum 💕",
+        "Hâlâ hayır mı…? İçim acıyor 😣",
+        "Son kez diyorum… nolur affet beni 🙏💖"
+    ];
+
+    if (counter <= texts.length) {
+        document.getElementById("msg").innerHTML = texts[counter - 1];
+    } else {
+        document.getElementById("msg").innerHTML =
+            "Tamam… yine de seni çok seviyorum. ❤";
+    }
+};
+
+function rainHearts() {
+    for (let i = 0; i < 25; i++) {
+        let h = document.createElement("div");
+        h.classList.add("heart");
+        h.innerHTML = "💗";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.fontSize = (18 + Math.random() * 20) + "px";
+        document.body.appendChild(h);
+
+        setTimeout(() => { h.remove(); }, 4000);
+    }
+}
+</script>
+
+</body>
+</html>
